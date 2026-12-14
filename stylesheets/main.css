@@ -15142,3 +15142,13 @@ a {
     color: #000000; }
     a.anchor:hover:after {
       content: " #"; }
+
+/* Keep the footer at the bottom of the window on short pages. */
+body.sticky-footer {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+body.sticky-footer > main {
+  flex: 1 0 auto;
+}
