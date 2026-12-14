@@ -52,6 +52,15 @@ fi
 
 aws s3 sync . "s3://${BUCKET}/" "${SYNC_ARGS[@]}"
 
+# Re-upload pages and stylesheets with Cache-Control: no-cache so browsers
+# always check for a newer copy (without it they guess, and can keep a stale
+# file for months).
+echo "Setting Cache-Control: no-cache on HTML and CSS..."
+aws s3 cp . "s3://${BUCKET}/" --recursive --only-show-errors \
+  --exclude "*" --include "*.html" --include "*.css" \
+  --exclude "retire/*" --exclude ".git/*" \
+  --cache-control "no-cache"
+
 echo "Creating CloudFront invalidation on ${DISTRIBUTION_ID}..."
 aws cloudfront create-invalidation \
   --distribution-id "$DISTRIBUTION_ID" \
